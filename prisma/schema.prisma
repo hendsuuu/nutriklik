@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Resep yang tersimpan
+model SavedRecipe {
+  id             String   @id @default(cuid())
+  title          String
+  calories       Int      @default(0)
+  timeLabel      String   @default("Saran Menu")
+  cookingTime    String   @default("20-30 Menit")
+  nutritionFacts String   @default("{}") // JSON string
+  ingredients    String   @default("[]") // JSON string
+  instructions   String   @default("[]") // JSON string
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// Item keranjang belanja
+model ShoppingItem {
+  id            String   @id @default(cuid())
+  name          String
+  quantity      Float    @default(0)
+  unit          String   @default("")
+  recipeTitle   String   @default("")
+  displayAmount String   @default("")
+  totalPrice    Float    @default(0)
+  checked       Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+// Meal plan harian
+model MealPlan {
+  id        String   @id @default(cuid())
+  duration  Int      @default(3)
+  data      String   @default("[]") // JSON string of full plan
+  createdAt DateTime @default(now())
+}
